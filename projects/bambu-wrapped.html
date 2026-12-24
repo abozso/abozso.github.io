@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bambu Wrapped 2026, Dominik Bozsó</title>
+<meta name="description" content="A Python exporter and browser app that turn 3D printing history into statistics, costs and a shareable story.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta property="og:title" content="Bambu Wrapped 2026, Dominik Bozsó">
+<meta property="og:description" content="A Python exporter and browser app that turn 3D printing history into statistics, costs and a shareable story.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abozso.github.io/projects/bambu-wrapped.html">
+<meta property="og:image" content="https://abozso.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://abozso.github.io/projects/bambu-wrapped.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mask">
+<svg class="traces" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#0f6b46" stroke-width="7"><path d="M-10 640H210L330 760H620L700 840"/><path d="M-10 664H200L320 784H600"/><path d="M-10 688H190L310 810"/><path d="M1450 120H1330L1230 20H980L940 -20"/><path d="M1450 144H1320L1220 44H900"/><path d="M1450 168H1310L1210 68H820"/><path d="M1450 610H1360L1240 730H1010L930 810"/><path d="M1450 634H1370L1250 754H1080"/><path d="M-10 90H70L150 10V-10"/><path d="M-10 114H80L170 24V-10"/></g><g fill="#0b5a3a" stroke="#0f6b46" stroke-width="7"><circle cx="900" cy="44" r="10"/><circle cx="820" cy="68" r="10"/><circle cx="600" cy="784" r="10"/><circle cx="1080" cy="754" r="10"/></g></svg>
+<div class="wrap">
+<nav class="top" aria-label="Main"><a class="me" href="../index.html">Dominik Bozsó</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a href="../assets/Dominik-Bozso-CV.pdf">CV (PDF)</a></nav>
+<style>.ph{display:grid;gap:36px clamp(32px,5vw,72px);align-items:center;padding-block:clamp(24px,4vw,56px) clamp(48px,6vw,84px)}@media(min-width:900px){.ph{grid-template-columns:1.1fr 1fr}}.ph .facts{margin-top:32px}@media(min-width:560px){.ph .facts{grid-template-columns:1fr 1fr}}</style><style>.scr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.scr img{border-radius:5%/3%}</style><div class="ph"><div><h1>Bambu Wrapped 2026</h1><p class="lead">A year-in-review for your 3D printer: print time, filament, success rate and cost, worked out on your own computer.</p>
+<dl class="facts"><div><dt>My role</dt><dd>Design and development</dd></div><div><dt>Exporter</dt><dd>Python command-line tool</dd></div><div><dt>App</dt><dd>HTML, Tailwind CSS, JavaScript, Chart.js</dd></div><div><dt>Privacy</dt><dd>No server of its own; data stays on your computer</dd></div></dl></div><figure><div class="scr"><img class="" src="../assets/img/wrapped-1.png" width="482" height="857" alt="Story slide in Hungarian: 3.94 kg of filament went through the nozzle"><img class="" src="../assets/img/wrapped-2.png" width="482" height="857" alt="Story slide in Hungarian: longest streak, 14 days, with a calendar"><img class="" src="../assets/img/wrapped-3.png" width="482" height="857" alt="Story slide in Hungarian: printing personality, series producer"></div><figcaption style="color:var(--on-mask)">Story mode with my own data, in Hungarian: filament used, longest printing streak and “printing personality”.</figcaption></figure></div>
+</div>
+</header>
+<main id="main">
+<style>.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px}.flow li{background:var(--mat);padding:18px;border-radius:3px}.flow b{display:block}@media(min-width:760px){.flow{grid-template-columns:repeat(4,1fr);gap:26px}.flow li{position:relative}.flow li+li::before{content:"";position:absolute;left:-26px;top:50%;width:26px;height:3px;background:var(--ink)}}</style><section><div class="wrap row"><h2>How it works</h2><div class="stack"><p>The printer maker’s app shows print history only in a limited form. This project collects the raw records and turns them into something you can read, filter and share. I use it on my own printer: 66 prints, 135 hours and 3.94 kg of filament, with a 92% success rate.</p>
+<ol class="flow"><li><b>Bambu Lab cloud</b>Holds the print records</li><li><b>Python exporter</b>Signs in, handles two-step codes, reads every page</li><li><b>JSON file</b>Saved on your computer</li><li><b>Browser app</b>Story mode or dashboard</li></ol></div></div></section><section class="mat"><div class="wrap row"><h2>Two ways to look at the data</h2><div class="stack"><dl class="facts"><div><dt>Story mode</dt><dd>Full-screen slides: success rate, print time, filament, favourite materials and colours, longest streak, cost, and a summary card to share</dd></div><div><dt>Dashboard</dt><dd>Searchable, filterable history with real colour swatches and charts</dd></div><div><dt>Cost calculator</dt><dd>Adjustable filament and electricity prices in forint or euro, manual entries, CSV and JSON import</dd></div><div><dt>Real time, not estimates</dt><dd>Uses start and end times, so heating and calibration count. Failed prints are listed separately with their lost time and material</dd></div></dl></div></div></section><section><div class="wrap row"><h2>Problems solved</h2><div class="stack"><table class="cards"><thead><tr><th scope="col">Problem</th><th scope="col">Finding</th><th scope="col">Solution</th></tr></thead><tbody><tr><th scope="row">The browser could not read the data directly</th><td data-l="Finding">Cross-origin rules and missing session tokens blocked the requests</td><td data-l="Solution">A separate Python tool signs in and downloads the records</td></tr><tr><th scope="row">Records could repeat or arrive incomplete</th><td data-l="Finding">The service returns history in pages</td><td data-l="Solution">Filter by record ID, plus an import that tolerates missing fields</td></tr><tr><th scope="row">A full year was not available</th><td data-l="Finding">The cloud keeps only the last 90 days</td><td data-l="Solution">Save the history regularly and build the year from local files</td></tr><tr><th scope="row">Colours and materials arrived as codes</th><td data-l="Finding">Eight-digit colour values and IDs such as GFA00</td><td data-l="Solution">Convert colours for the web and map IDs to names such as PLA Basic</td></tr></tbody></table><p style="font-size:.92rem;color:var(--soft)">Personal project, not affiliated with Bambu Lab.</p></div></div></section><section style="padding-block:36px;border-top:1px solid var(--line)"><div class="wrap next"><a href="../index.html#projects">All projects</a><a href="modular-electronics-kit.html">Next project: Modular electronics kit</a></div></section>
+</main>
+<footer class="mask" id="contact">
+<div class="wrap row">
+<h2>Contact</h2>
+<div><p class="lead" style="margin:0">Hiring for hardware, electronics or 3D design? Write to me and I will send more detail on any project here.</p>
+<div class="acts"><a class="btn fill" href="mailto:bozsdominik@gmail.com">bozsdominik@gmail.com</a><a class="btn" href="../assets/Dominik-Bozso-CV.pdf">Download CV</a></div>
+<p style="margin-top:30px;color:var(--on-mask)">Budapest, Hungary. Hungarian (native), English (B2).</p></div>
+</div>
+</footer>
+
+</body>
+</html>

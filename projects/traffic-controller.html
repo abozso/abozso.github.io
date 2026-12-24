@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Traffic light controller, Dominik Bozsó</title>
+<meta name="description" content="Embedded C traffic light controller with day, night and train modes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta property="og:title" content="Traffic light controller, Dominik Bozsó">
+<meta property="og:description" content="Embedded C traffic light controller with day, night and train modes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abozso.github.io/projects/traffic-controller.html">
+<meta property="og:image" content="https://abozso.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://abozso.github.io/projects/traffic-controller.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mask">
+<svg class="traces" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#0f6b46" stroke-width="7"><path d="M-10 640H210L330 760H620L700 840"/><path d="M-10 664H200L320 784H600"/><path d="M-10 688H190L310 810"/><path d="M1450 120H1330L1230 20H980L940 -20"/><path d="M1450 144H1320L1220 44H900"/><path d="M1450 168H1310L1210 68H820"/><path d="M1450 610H1360L1240 730H1010L930 810"/><path d="M1450 634H1370L1250 754H1080"/><path d="M-10 90H70L150 10V-10"/><path d="M-10 114H80L170 24V-10"/></g><g fill="#0b5a3a" stroke="#0f6b46" stroke-width="7"><circle cx="900" cy="44" r="10"/><circle cx="820" cy="68" r="10"/><circle cx="600" cy="784" r="10"/><circle cx="1080" cy="754" r="10"/></g></svg>
+<div class="wrap">
+<nav class="top" aria-label="Main"><a class="me" href="../index.html">Dominik Bozsó</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a href="../assets/Dominik-Bozso-CV.pdf">CV (PDF)</a></nav>
+<style>.ph{display:grid;gap:36px clamp(32px,5vw,72px);align-items:center;padding-block:clamp(24px,4vw,56px) clamp(48px,6vw,84px)}@media(min-width:900px){.ph{grid-template-columns:1.1fr 1fr}}.ph .facts{margin-top:32px}@media(min-width:560px){.ph .facts{grid-template-columns:1fr 1fr}}</style><div class="ph"><div><h1>Traffic light controller</h1><p class="lead">Embedded C for a junction with pedestrian crossings, a level crossing and a night mode.</p>
+<dl class="facts"><div><dt>Context</dt><dd>University assignment, 2025</dd></div><div><dt>My role</dt><dd>Control logic and firmware from a written specification. The boards were supplied</dd></div><div><dt>Platform</dt><dd>8-bit microcontroller at 8 MHz on a T-Bird board with the Traffic add-on</dd></div><div><dt>Language</dt><dd>C, with timer-based software PWM</dd></div><div><dt>Modes</dt><dd>Day, night and train</dd></div></dl></div>
+<div style="background:#00c800;padding:18px;border-radius:3px"><img src="../assets/img/tbird-board.png" width="282" height="270" alt="Traffic add-on board with a junction, level crossing and marked signal positions" style="margin:auto;width:min(100%,400px)"></div></div>
+</div>
+</header>
+<main id="main">
+<section data-traffic><style>
+[data-traffic] .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-block:24px 12px}
+[data-traffic] output{display:block;min-height:3.2em;font-weight:650}
+[data-traffic] table{min-width:860px;table-layout:fixed}
+[data-traffic] th,[data-traffic] td{padding:3px;border:0;font-size:.95rem}
+[data-traffic] th:first-child{width:128px;position:sticky;left:0;background:#fff}
+[data-traffic] thead th{text-align:center;border:0;font-weight:500}
+[data-traffic] td span{display:block;height:30px;border-radius:2px;font-size:0;transition:opacity .15s;opacity:.33}
+[data-traffic] td.now span{opacity:1;box-shadow:0 0 0 2px var(--ink)}
+.r{background:#c8372d}.y{background:#f2c230}.g{background:#1f9d57}.off{background:var(--mat)}
+.ry{background:linear-gradient(#c8372d 50%,#f2c230 50%)}
+.b{background:repeating-linear-gradient(90deg,#1f9d57 0 7px,#d7efe1 7px 14px)}
+.blocked{opacity:.28}
+.night tbody{animation:pulse 1.6s ease-in-out infinite}.night td span{background:#f2c230}.night td .off{background:var(--mat)}
+@keyframes pulse{50%{opacity:.35}}
+.train tr td:nth-child(n+14){opacity:.2}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.92rem;margin-top:16px}.key i{display:inline-block;width:20px;height:14px;border-radius:2px;margin-right:7px;vertical-align:-2px}
+</style><div class="wrap"><h2>The control table, running</h2><p style="margin-top:14px">Sixteen steps in four stages. Either button announces a train and the other one clears it. A mode change always waits for the next all-red step.</p>
+<div class="ctl"><button class="btn" type="button" data-g="1">Button G1</button><button class="btn" type="button" data-g="2">Button G2</button><button class="btn" type="button" data-night aria-pressed="false">Night mode</button></div><output aria-live="off"></output>
+<div class="scroll" tabindex="0" role="region" aria-label="Control table"><table><thead><tr><th scope="col">Signal</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">11</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14</th><th scope="col">15</th><th scope="col">16</th></tr></thead><tbody></tbody></table></div>
+<div class="key"><span><i class="r"></i>Red</span><span><i class="ry"></i>Red and yellow, 1 s</span><span><i class="g"></i>Green, 5 s</span><span><i class="y"></i>Yellow, 2 s</span><span><i class="b"></i>Blinking green, 2 s</span></div>
+<p style="font-size:.92rem;color:var(--soft);margin-top:14px">Browser demo based on my control table. The all-red step lasts 1 s here.</p></div></section><section class="mat"><div class="wrap row"><h2>Why the table grew from 9 steps to 16</h2><div class="stack"><p>My first version used as few steps as possible: the next direction turned red and yellow while the previous one was still yellow. It was short, but there was no moment when every light was red.</p><p>Real junctions need that moment, and so does the software, because it is the only safe point to change mode. The second version adds an all-red step to every stage.</p></div></div></section><section><div class="wrap row"><h2>Software structure</h2><div class="stack"><dl class="facts"><div><dt>main</dt><dd>Program flow, mode logic, timers and software PWM</dd></div><div><dt>init</dt><dd>Port setup and pin directions</dd></div><div><dt>modes</dt><dd>One function per step, plus night mode</dd></div><div><dt>timer</dt><dd>One-second counter compared with an array of step times</dd></div></dl><p>Train mode reuses the day steps with conditions instead of a second set of functions. Signals that would conflict with the train stay blocked, and the last stage is skipped.</p></div></div></section><section class="mat"><div class="wrap row"><h2>Faults I found and fixed</h2><div class="stack"><table class="cards"><thead><tr><th scope="col">What happened</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><th scope="row">Pedestrian light showed red for green</th><td data-l="Cause">Two LEDs were swapped on my board compared with the supplied pin file</td><td data-l="Fix">Swapped the two pin definitions</td></tr><tr><th scope="row">Lights stayed on after a train arrived</th><td data-l="Cause">The mode changed in the middle of a stage</td><td data-l="Fix">Store the request and switch at the next all-red step</td></tr><tr><th scope="row">No train mode at night</th><td data-l="Cause">Day, train and night shared one if–else chain</td><td data-l="Fix">Two independent conditions, one for day and night and one for the train signals</td></tr></tbody></table></div></div></section><section style="padding-block:36px;border-top:1px solid var(--line)"><div class="wrap next"><a href="../index.html#projects">All projects</a><a href="bambu-wrapped.html">Next project: Bambu Wrapped 2026</a></div></section>
+</main>
+<footer class="mask" id="contact">
+<div class="wrap row">
+<h2>Contact</h2>
+<div><p class="lead" style="margin:0">Hiring for hardware, electronics or 3D design? Write to me and I will send more detail on any project here.</p>
+<div class="acts"><a class="btn fill" href="mailto:bozsdominik@gmail.com">bozsdominik@gmail.com</a><a class="btn" href="../assets/Dominik-Bozso-CV.pdf">Download CV</a></div>
+<p style="margin-top:30px;color:var(--on-mask)">Budapest, Hungary. Hungarian (native), English (B2).</p></div>
+</div>
+</footer>
+<script src="../assets/js/traffic.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>8×8×8 LED cube, Dominik Bozsó</title>
+<meta name="description" content="A hand-soldered 512 LED cube driven by an Arduino and shift registers.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta property="og:title" content="8×8×8 LED cube, Dominik Bozsó">
+<meta property="og:description" content="A hand-soldered 512 LED cube driven by an Arduino and shift registers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abozso.github.io/projects/led-cube.html">
+<meta property="og:image" content="https://abozso.github.io/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://abozso.github.io/projects/led-cube.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mask">
+<svg class="traces" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#0f6b46" stroke-width="7"><path d="M-10 640H210L330 760H620L700 840"/><path d="M-10 664H200L320 784H600"/><path d="M-10 688H190L310 810"/><path d="M1450 120H1330L1230 20H980L940 -20"/><path d="M1450 144H1320L1220 44H900"/><path d="M1450 168H1310L1210 68H820"/><path d="M1450 610H1360L1240 730H1010L930 810"/><path d="M1450 634H1370L1250 754H1080"/><path d="M-10 90H70L150 10V-10"/><path d="M-10 114H80L170 24V-10"/></g><g fill="#0b5a3a" stroke="#0f6b46" stroke-width="7"><circle cx="900" cy="44" r="10"/><circle cx="820" cy="68" r="10"/><circle cx="600" cy="784" r="10"/><circle cx="1080" cy="754" r="10"/></g></svg>
+<div class="wrap">
+<nav class="top" aria-label="Main"><a class="me" href="../index.html">Dominik Bozsó</a><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a href="../assets/Dominik-Bozso-CV.pdf">CV (PDF)</a></nav>
+<style>.ph{display:grid;gap:36px clamp(32px,5vw,72px);align-items:center;padding-block:clamp(24px,4vw,56px) clamp(48px,6vw,84px)}@media(min-width:900px){.ph{grid-template-columns:1.1fr 1fr}}.ph .facts{margin-top:32px}@media(min-width:560px){.ph .facts{grid-template-columns:1fr 1fr}}</style><style>.cube canvas{display:block;width:100%;height:clamp(320px,40vw,480px);border-radius:3px}.cube .ctl{display:flex;gap:16px;align-items:center;margin-top:14px}</style><div class="ph"><div><h1>8×8×8 LED cube</h1><p class="lead">512 LEDs soldered by hand into a cube, driven by an Arduino. Almost a month of work, and it ran on the first try.</p>
+<dl class="facts"><div><dt>When</dt><dd>Published in September 2022</dd></div><div><dt>Control</dt><dd>Arduino Uno, nine 74HC595 shift registers, sixteen PN2222 transistors</dd></div><div><dt>Patterns</dt><dd>Eight, switched with one button</dd></div><div><dt>Guide</dt><dd><a href="https://www.instructables.com/8x8x8-LED-Cube-Using-Arduino">Read it on Instructables</a>, where it was featured</dd></div></dl></div>
+<img class="shot" style="max-height:620px;object-fit:cover" src="../assets/img/cube-finished.jpg" width="1050" height="1400" alt="Finished 8 by 8 by 8 LED cube on a black wooden base, in sunlight"></div>
+</div>
+</header>
+<main id="main">
+<section class="mat"><style>.run{display:grid;gap:32px clamp(28px,4vw,56px)}.run video{display:block;width:100%;height:auto;aspect-ratio:1;background:#000;border-radius:3px}.run .cube canvas{height:auto;aspect-ratio:1}@media(min-width:760px){.run{grid-template-columns:1fr 1fr}}</style><div class="wrap stack"><h2>See it running</h2><div class="run">
+<figure><video controls muted loop playsinline preload="metadata" poster="../assets/video/led-cube-poster.jpg" width="684" height="684" aria-label="Video of the real LED cube running through its patterns in the dark"><source src="../assets/video/led-cube.mp4" type="video/mp4"></video><figcaption>The real cube in the dark: rain, moving planes, a growing box, text and all 512 LEDs on. 51 seconds, no sound.</figcaption></figure>
+<div><div class="cube" data-cube><canvas aria-label="Rotating simulation of an 8 by 8 by 8 LED cube" role="img"></canvas><div class="ctl"><button class="btn" type="button">Change pattern</button><span data-name></span></div></div><p style="font-size:.9rem;color:var(--soft);margin-top:10px">Browser simulation to play with. It has four sample patterns; the real cube has eight.</p></div></div></div></section>
+<script>{const v=document.querySelector('video');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(e=>e[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.4}).observe(v)}</script><section><div class="wrap row"><h2>How it was built</h2><div class="stack"><p>I tested all 512 LEDs first, because replacing one inside a finished cube is very hard. A drilled wooden template with 2.5 cm spacing held each 8 × 8 layer while I soldered the cathodes together.</p>
+<p>Eight layers were then stacked and joined by 64 vertical columns. Shop wire is never straight, so I straightened it by twisting it with a drill.</p>
+<figure style="max-width:480px"><img class="shot" src="../assets/img/cube-dark.jpg" width="576" height="1024" alt="Finished cube seen from above at night" loading="lazy"><figcaption>All eight layers, joined by 64 vertical wires</figcaption></figure></div></div></section><section class="mat"><div class="wrap row"><h2>Driving 512 LEDs from a few pins</h2><div class="stack"><p>The cube is a matrix: 64 columns and 8 layers. Shift registers feed the columns through 64 resistors of 220 Ω, and transistors switch the layers. The layers light up one after another, fast enough that the eye sees a steady picture.</p>
+<dl class="facts"><div><dt>Columns</dt><dd>64 anode columns from eight 8-bit shift registers</dd></div><div><dt>Layers</dt><dd>8 common-cathode layers, switched by transistors</dd></div><div><dt>Board</dt><dd>Hand-wired prototyping board with socketed ICs</dd></div><div><dt>Power</dt><dd>5 V supply; I used a power bank</dd></div></dl>
+<div class="g3" style="--ar:3/4"><figure><img class="shot" src="../assets/img/cube-controller.jpg" width="1050" height="1400" alt="Prototyping board with nine IC sockets and rows of resistors" loading="lazy"><figcaption>Controller board with sockets and resistors</figcaption></figure><figure><img class="shot" src="../assets/img/cube-wired.jpg" width="1050" height="1400" alt="Underside of the board with coloured wires and ribbon cables" loading="lazy"><figcaption>The other side, wired by hand</figcaption></figure><figure><img class="shot" src="../assets/img/cube-inside.jpg" width="1050" height="1400" alt="Opened base with controller, Arduino, wiring and power bank" loading="lazy"><figcaption>Everything fits in the base, a repainted key cabinet</figcaption></figure></div></div></div></section><section><div class="wrap row"><h2>What I took from it</h2><div class="stack"><p>This was my first large electronics project. It taught me to test parts before they become unreachable, to use a jig for repeated work, and to document a build so that others can follow it. A reader has since built a working cube from the guide.</p></div></div></section><section style="padding-block:36px;border-top:1px solid var(--line)"><div class="wrap next"><a href="../index.html#projects">All projects</a><a href="traffic-controller.html">Next project: Traffic light controller</a></div></section>
+</main>
+<footer class="mask" id="contact">
+<div class="wrap row">
+<h2>Contact</h2>
+<div><p class="lead" style="margin:0">Hiring for hardware, electronics or 3D design? Write to me and I will send more detail on any project here.</p>
+<div class="acts"><a class="btn fill" href="mailto:bozsdominik@gmail.com">bozsdominik@gmail.com</a><a class="btn" href="../assets/Dominik-Bozso-CV.pdf">Download CV</a></div>
+<p style="margin-top:30px;color:var(--on-mask)">Budapest, Hungary. Hungarian (native), English (B2).</p></div>
+</div>
+</footer>
+<script src="../assets/js/cube.js"></script>
+</body>
+</html>
