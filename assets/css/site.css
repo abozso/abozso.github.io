@@ -79,6 +79,8 @@ tbody th{font-weight:650}
 .bars div{display:grid;grid-template-columns:52px 1fr 66px;gap:12px;align-items:center}
 .bars i{display:block;height:20px;background:#b9c6bf;border-radius:0 2px 2px 0}
 .bars .on i{background:var(--mask)}
+.bars.wide div{grid-template-columns:92px 1fr 80px}
+.brake .ld rect{fill:#ff5a45}
 .bars b{font-weight:650}
 .next{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
 
